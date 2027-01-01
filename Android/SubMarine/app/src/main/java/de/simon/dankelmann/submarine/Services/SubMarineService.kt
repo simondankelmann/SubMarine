@@ -125,7 +125,7 @@ class SubMarineService (activity: Activity) {
     }
 
     fun sendCommandToDevice(command:SubmarineCommand){
-        _bluetoothSerial!!.sendCommand(command)
+        _bluetoothSerial?.sendCommand(command)
     }
 
     fun transmitSignal(signalEntity: SignalEntity, repeatitions: Int = 1, repeatitionDelay:Int = 32000){

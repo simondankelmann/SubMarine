@@ -198,12 +198,22 @@ class AdapterSetupFragment : Fragment(), SubmarineResultListenerInterface {
         }
     }
 
+    private fun checkAdapterConnection():Boolean{
+        if(!_submarineService.isConnected()){
+            _viewModel!!.footerText1.postValue("No adapter connected")
+            return false
+        }
+        return true
+    }
+
     fun getConfigrationFromAdapter(){
+        if(!checkAdapterConnection()) return
         _viewModel!!.animationResourceId.postValue(R.raw.wave2)
         _submarineService.sendCommandToDevice(SubmarineCommand(Constants.COMMAND_GET_ADAPTER_CONFIGURATION, Constants.COMMAND_ID_DUMMY, ""))
     }
 
     fun writeConfigrationToAdapter(){
+        if(!checkAdapterConnection()) return
         var enteredConfiguration = getCC1101ConfigurationFromUi()
         _viewModel!!.animationResourceId.postValue(R.raw.wave2)
         _submarineService.sendCommandToDevice(SubmarineCommand(Constants.COMMAND_SET_ADAPTER_CONFIGURATION, Constants.COMMAND_ID_DUMMY, enteredConfiguration.getConfigurationString()))
